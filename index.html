@@ -524,7 +524,8 @@ th{background:var(--ink);color:var(--bg)} td.n,th.n{text-align:right;font-varian
 #mas .mtx.fo{opacity:0}
 #mas .mtx .b{visibility:hidden}
 #mas .mtx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#mas .mcur{display:inline-block;width:2px;height:1em;background:currentColor;vertical-align:-.15em;margin-left:1px;animation:mblink .8s steps(2) infinite}
+#mas .mcur{display:inline;position:relative;width:0;margin:0;padding:0;animation:mblink .8s steps(2) infinite}
+#mas .mcur::after{content:"";position:absolute;left:1px;top:-.9em;width:2px;height:1em;background:currentColor}
 @keyframes mblink{50%{opacity:0}}
 #mas .mbtns .btn{min-height:44px;padding-left:16px;padding-right:16px;white-space:nowrap}
 @media (max-width:480px){#mas .mbtns{gap:6px;padding-left:0;padding-right:0;flex-wrap:nowrap}#mas .mbtns .btn{padding-left:10px;padding-right:10px;font-size:.88rem;flex:0 1 auto}}
