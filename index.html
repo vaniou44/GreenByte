@@ -729,6 +729,7 @@ th{background:var(--ink);color:var(--bg)} td.n,th.n{text-align:right;font-varian
 <div class="shell">
   <main id="app"></main>
 </div>
+<!-- Psst, curieux·se. Tu lis le code source ? Bien joué. Le mot qui rend à Byte son look d'érable : SIROP. | Psst, curious one. Reading the source? Nice. The word that gives Byte back his maple look: SIROP. -->
 <footer class="credits"><div class="credits-in">
   <div class="cr-brand"><b>GreenByte</b><span>A board game about Green IT and eco design, with a digital add-on.</span></div>
   <div class="cr-meta"><span>&copy; 2026 GreenByte. All rights reserved.</span><span>Student project created at My Digital School.</span></div>
@@ -2717,6 +2718,7 @@ function masSetSkin(st){
   var b=document.getElementById('skinbtn');if(b){b.setAttribute('aria-pressed',MASCOT_STYLE==='cannabis'?'true':'false');}
 }
 var BADC=['Invalid code. Nice try, but even Byte does not fall for that one.','Wrong code. The CO₂ gauge just went up by 1. (Just kidding.)','Code rejected. Did you guess it while holding your breath?','Nope. That code was recycled before it ever reached the server.','Access denied. Byte is pretending he saw nothing.','Wrong! Not even Error 404 knows this code.'];
+function ck(str){var h1=0xdeadbeef^7,h2=0x41c6ce57^7,i,ch;for(i=0;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);}
 function cheatOpen(){
   if(document.getElementById('cheat')){return;}
   var o=document.createElement('div');o.id='cheat';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','cht');
@@ -2732,8 +2734,9 @@ function cheatOpen(){
     if(e){e.preventDefault();}
     var c=inp.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
     o.classList.remove('bad');
-    if(/^(vertige|amnesia|marley)$/.test(c)){masSetSkin('cannabis');o.classList.add('ok');msg.textContent='VALID CODE. Byte just lit up. Munchies not included.';setTimeout(close,5000);}
-    else if(c==='maple'||c==='sirop'){masSetSkin('maple');o.classList.add('ok');msg.textContent='VALID CODE. Byte is back to his old self, the maple look.';setTimeout(close,4500);}
+    var hk=ck(c);
+    if(hk==='1kov4frw3r2'||hk==='18jmkqgmyka'){masSetSkin('cannabis');o.classList.add('ok');msg.textContent='VALID CODE. Byte just lit up. Munchies not included.';setTimeout(close,5000);}
+    else if(hk==='254lgm6fezi'||hk==='1ehg9tr0a4v'){masSetSkin('maple');o.classList.add('ok');msg.textContent='VALID CODE. Byte is back to his old self, the maple look.';setTimeout(close,4500);}
     else{msg.textContent=BADC[Math.floor(Math.random()*BADC.length)];void o.offsetWidth;o.classList.add('bad');inp.select();}
   }
   o.querySelector('#chgo').addEventListener('click',go);
