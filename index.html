@@ -563,6 +563,7 @@ body.landing .band{background:transparent;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.land .logo.big,.land .logo.big path,.land .slogan,.land .btn.go{animation:none!important}}
 .bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.bhead h3{margin:0}
 .vctl{display:flex;flex-wrap:wrap;gap:6px}
+@media (min-width:900px){.bhead{flex-wrap:nowrap}.bhead h3{min-width:0;flex:1 1 auto}.vctl{flex:none;flex-wrap:nowrap;justify-content:flex-end}}
 .vb{font:700 14px Fredoka,Nunito,sans-serif;padding:5px 14px;border-radius:999px;border:2.5px solid var(--edge);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--edge)}
 .vb.sm{font-size:13px;padding:4px 11px}
 .vb[aria-pressed="true"]{background:var(--pill);color:var(--pill-ink)}
@@ -966,7 +967,7 @@ rule(/^(3D board|Board): a circuit of (\d+) spaces around the city\. (.+?)\.( Dr
 rule(/^Dice: (\d+)$/,function(a){return 'Dé : '+a;});
 rule(/^Dice: (\d+) and (\d+)$/,function(a,b){return 'Dés : '+a+' et '+b;});
 rule(/^(.+), roll the dice$/,function(n){return n+', lance les dés';});
-rule(/^· city (\d+) of (\d+) spaces built$/,function(a,b){return '· ville : '+a+' emplacements sur '+b+' construits';});
+rule(/^· city: (\d+) of (\d+) spaces built$/,function(a,b){return '· ville : '+a+' emplacements sur '+b+' construits';});
 rule(/^(.+) needs (\d+) Eco-Coins? for (?:a |an )(.+)\.$/,function(n,c,x){return inf(x)?n+' a besoin de '+ec(c)+' pour construire '+un(x)+'.':undefined;});
 rule(/^Repair: (.+)$/,function(x){return 'Réparer : '+w(x);});
 rule(/^ruins (.+)\.$/,function(l){var a=l.split(', ');if(!a.every(inf)){return undefined;}a=a.map(defn);var last=a.pop();return 'ruine '+(a.length?a.join(', ')+' et ':'')+last+'.';});
@@ -1470,11 +1471,23 @@ function prism(shape,h){
   g.rotateX(-Math.PI/2);g.translate(0,0.05,0);return g;
 }
 function outl(geo,sx,sy){var o=new V3.T.Mesh(geo,V3.outM);o.scale.set(sx,sy||sx,sx);return o;}
+function drawSym(x,txt,color,font){
+  var t=(txt==='START'&&window.GBI)?GBI.t('START'):txt,w;
+  x.clearRect(0,0,128,128);x.fillStyle=color;x.textAlign='center';x.textBaseline='middle';
+  x.font='700 '+(font||84)+'px Fredoka,Nunito,sans-serif';w=x.measureText(t).width;
+  if(w>116){x.font='700 '+Math.floor((font||84)*116/w)+'px Fredoka,Nunito,sans-serif';}
+  x.fillText(t,64,70);
+}
 function symTex(txt,color,font){
   var k=txt+'|'+color;if(V3.texs[k]){return V3.texs[k];}
   var T=V3.T,c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');
-  x.fillStyle=color;x.font='700 '+(font||84)+'px Fredoka,Nunito,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,70);
-  var t=new T.CanvasTexture(c);t.anisotropy=4;V3.texs[k]=t;return t;
+  drawSym(x,txt,color,font);
+  var t=new T.CanvasTexture(c);t.anisotropy=4;V3.texs[k]=t;
+  if(txt==='START'){
+    (V3.stex=V3.stex||[]).push({t:t,x:x,txt:txt,color:color,font:font});
+    if(!V3.stexOn){V3.stexOn=true;window.addEventListener('gb-lang',function(){(V3.stex||[]).forEach(function(u){drawSym(u.x,u.txt,u.color,u.font);u.t.needsUpdate=true;});try{v3Kick();}catch(e){}});}
+  }
+  return t;
 }
 function recycleTex(){
   if(V3.texs.rec){return V3.texs.rec;}
@@ -1504,8 +1517,8 @@ function v3Build(){
     var m=new T.Mesh(geoT,tmat(cols[t.t]));m.position.set((t.x-cx)/US,SLAB,(t.y-cy)/US);m.add(outl(geoT,1.1,1.06));root.add(m);V3.tileM[k]=m;
     if(sym[t.t]){var dd=decal(symTex(sym[t.t],tcol[t.t]),0.62,0.62,m.position.x,RTOP+0.006,m.position.z);root.add(dd);V3.tileD[k]=dd;}
   });
-  if(!g.sq){var t0=g.tiles[0];root.add(decal(symTex(window.GBI?GBI.t('START'):'START','#17301F',38),1.5,1.5,(t0.x-cx)/US,SLAB+0.01,(t0.y-cy)/US-1.3));}
-  else{var t1=g.tiles[0];root.add(decal(symTex(window.GBI?GBI.t('START'):'START','#17301F',40),1.4,1.4,(t1.x-cx)/US,RTOP+0.006,(t1.y-cy)/US+0.28));}
+  if(!g.sq){var t0=g.tiles[0];root.add(decal(symTex('START','#17301F',38),1.5,1.5,(t0.x-cx)/US,SLAB+0.01,(t0.y-cy)/US-1.3));}
+  else{var t1=g.tiles[0];root.add(decal(symTex('START','#17301F',40),1.4,1.4,(t1.x-cx)/US,RTOP+0.006,(t1.y-cy)/US+0.28));}
   var cg=prism(hexShape(g.dr/US-0.02-0.05),CHT);
   g.cells.forEach(function(p,idx){
     var m=new T.Mesh(cg,new T.MeshToonMaterial({color:new T.Color('#FFFCF5'),gradientMap:V3.grad}));
@@ -2307,7 +2320,7 @@ function autoHtml(){
   if(S.lost&&ph!=='round'){body='<div class="banner lose" role="alert"><b>The CO₂ gauge reached the red zone.</b> The game stops now and everybody loses.</div><div class="row"><button class="btn big" data-a="end-turn">See results</button></div>';}
   else if(S.full&&ph!=='round'){body='<div class="banner win" role="status"><b>The city is full.</b> The game ends now.</div><div class="row"><button class="btn big" data-a="end-turn">See results</button></div>';}
   else if(ph!=='moving'&&ph!=='round'&&ph!=='dpick'&&mine){body=handHtml(p)+body;}
-  var mapPanel=S.mode==='auto'?'':'<section class="panel" aria-label="Board"><div class="bhead"><h3>The board'+(S.length==='normal'?' <span class="note">· city '+S.cells.filter(function(x){return x.owner!==null;}).length+' of '+S.cells.length+' spaces built</span>':'')+'</h3>'+viewCtl()+'</div><div id="board">'+boardView()+'</div>'+legendHtml()+'</section>';
+  var mapPanel=S.mode==='auto'?'':'<section class="panel" aria-label="Board"><div class="bhead"><h3>The board'+(S.length==='normal'?' <span class="note">· city: '+S.cells.filter(function(x){return x.owner!==null;}).length+' of '+S.cells.length+' spaces built</span>':'')+'</h3>'+viewCtl()+'</div><div id="board">'+boardView()+'</div>'+legendHtml()+'</section>';
   if(S.mode==='auto'){mapPanel='';}
   return '<div class="stack"><h2 id="h" tabindex="-1" class="sr">Game</h2>'+statusHtml()+stripHtml()+'<div class="turnlay"'+(S.mode==='auto'?' style="grid-template-columns:minmax(0,1fr)"':'')+'><section class="panel stack" style="gap:14px" aria-label="Your turn">'+body+((S.lost||S.full)?'':gmHtml())+'</section>'+mapPanel+'</div>'+logHtml()+'</div>';
 }
