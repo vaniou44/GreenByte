@@ -1430,7 +1430,7 @@ function boardSvg(){
   });
   s+='</g><g aria-hidden="true">';
   if(S.phase==='moving'&&S.target!==undefined){var tq=g.tiles[S.target];
-    s+=g.sq?'<rect class="dest" x="'+(tq.x-TILE/2+1)+'" y="'+(tq.y-TILE/2+1)+'" width="'+(TILE-2)+'" height="'+(TILE-2)+'" rx="9" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 4"/>':'<polygon class="dest" points="'+hexPts(tq.x,tq.y,g.dr+3)+'" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 4" stroke-linejoin="round"/>';}
+    s+=g.sq?'<rect class="dest"'+(revHold?' style="display:none"':'')+' x="'+(tq.x-TILE/2+1)+'" y="'+(tq.y-TILE/2+1)+'" width="'+(TILE-2)+'" height="'+(TILE-2)+'" rx="9" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 4"/>':'<polygon class="dest"'+(revHold?' style="display:none"':'')+' points="'+hexPts(tq.x,tq.y,g.dr+3)+'" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 4" stroke-linejoin="round"/>';}
   S.players.forEach(function(p,i){
     var now=i===S.cur&&S.phase!=='round';
     s+='<g class="pawn" id="pawn'+i+'" style="transform:'+pawnT(i)+'"><g class="hop">'+(now?'<ellipse cy="1" rx="11" ry="4.5" fill="none" stroke="#FFE27A" stroke-width="2.5"/>':'')+'<ellipse cy="1.5" rx="8.5" ry="3.2" fill="var(--edge)"/><path d="M-8 0C-8 -3 -5 -5 -3 -11L3 -11C5 -5 8 -3 8 0Z" fill="'+p.color+'" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-15.5" r="5.6" fill="'+p.color+'" stroke="var(--edge)" stroke-width="1.8"/><ellipse cx="-1.8" cy="-17.2" rx="1.7" ry="1.2" fill="#FFFFFF" fill-opacity=".55"/></g></g>';
@@ -2269,7 +2269,7 @@ function autoHtml(){
   }else if(ph==='roll'){
     body+=mine?'<h3>'+who+', roll the dice</h3><p class="muted">'+(S.length==='express'?'Express mode: two dice.':'One die.')+' You land on a tile and resolve it.</p><div class="row"><button class="btn big" data-a="roll">Roll the dice</button></div>'+diceStyleHtml():'<h3>'+who+' is about to roll</h3><p class="muted">Waiting for '+esc(p.name)+'…</p>';
   }else if(ph==='moving'){
-    body+='<div class="row">'+cubeSet(S.dice,true)+'</div><h3 id="mvh"'+(revHold?' style="visibility:hidden"':'')+'>'+who+' moves '+S.total+' space'+(S.total>1?'s':'')+'</h3><p class="muted" id="moving">Rolling…</p>';
+    body+='<div class="row" id="mvd"'+(revHold?' style="justify-content:center"':'')+'>'+cubeSet(S.dice,true)+'</div><h3 id="mvh"'+(revHold?' style="display:none"':'')+'>'+who+' moves '+S.total+' space'+(S.total>1?'s':'')+'</h3><p class="muted" id="moving"'+(revHold?' style="text-align:center;font-size:1.2rem;font-weight:600;padding:2px 0 8px"':'')+'>Rolling…</p>';
   }else if(ph==='rest'){
     body+=diceHtml()+'<h3>'+who+' is back on START</h3><p class="muted">Nothing happens on this space.</p>'+C('<div class="row"><button class="btn" data-a="end-turn">End turn</button></div>')+'';
   }else if(ph==='dpick'){
@@ -3388,7 +3388,7 @@ function doRoll(){
   if(reduce){p.pos=(p.pos+tot)%len;S.moveLeft=0;land();return;}
   revHold=true;render();say('Moving '+tot+' spaces');
   stopMove();
-  lt=setTimeout(function(){lt=null;revHold=false;var mh=document.getElementById('mvh');if(mh){mh.style.visibility='';}mv=setInterval(function(){
+  lt=setTimeout(function(){lt=null;revHold=false;var mh=document.getElementById('mvh');if(mh){mh.style.display='';}var mg=document.getElementById('moving');if(mg){mg.removeAttribute('style');}var md=document.getElementById('mvd');if(md){md.style.justifyContent='';}document.querySelectorAll('.dest').forEach(function(e){e.style.display='';});mv=setInterval(function(){
     p.pos=(p.pos+1)%len;S.moveLeft--;
     try{if(S.moveLeft<=0){sfxArrive();setTimeout(arrFx,140);}else{sfxStep(S.total-S.moveLeft);}}catch(e){}
     if(V3.live){v3Sync();}
