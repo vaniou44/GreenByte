@@ -1626,17 +1626,17 @@ function pawn3(color){
   var sh=new T.Mesh(new T.CircleGeometry(0.36,20),new T.MeshBasicMaterial({color:0x17301F,transparent:true,opacity:0.22,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=0.005;g.add(sh);g.userData.sh=sh;
   g.scale.setScalar(0.9);return g;
 }
-var P3OFF={1:[0],2:[-0.2,0.2],3:[-0.3,0,0.3],4:[-0.36,-0.12,0.12,0.36]};
+var P3OFF={1:[[0,0]],2:[[-0.25,0],[0.25,0]],3:[[-0.26,0.15],[0.26,0.15],[0,-0.2]],4:[[-0.25,0.17],[0.25,0.17],[-0.25,-0.17],[0.25,-0.17]]},P3SC={1:0.9,2:0.66,3:0.6,4:0.52};
 function p3Target(i){
   var g=geo(),t=g.tiles[S.players[i].pos],grp=[];
   S.players.forEach(function(o,j){if(o.pos===S.players[i].pos){grp.push(j);}});
-  return {x:(t.x-g.W/2)/US+P3OFF[grp.length][grp.indexOf(i)],z:(t.y-g.H/2)/US+0.08};
+  var o=P3OFF[grp.length][grp.indexOf(i)];return {x:(t.x-g.W/2)/US+o[0],z:(t.y-g.H/2)/US+0.08+o[1],sc:P3SC[grp.length]};
 }
 function v3Sync(){
   if(!V3.live||!S||!S.cells||!S.cells.length){return;}
   var T=V3.T,g=geo(),cx=g.W/2,cy=g.H/2,theme=document.documentElement.getAttribute('data-theme');
   if(V3.key!==S.boardKey||V3.theme!==theme){v3Build();}
-  if(V3.S!==S){V3.S=S;V3.sig='';V3.pw.forEach(function(P){V3.pg.remove(P.g);});V3.pw=[];V3.az=0;V3.el=0.95;}
+  if(V3.S!==S){V3.S=S;V3.sig='';V3.pw.forEach(function(P){V3.pg.remove(P.g);});V3.pw=[];V3.az=0;V3.el=0.95;V3.zt=1;V3.off.x=V3.off.z=0;}
   var sig=S.cells.map(function(c){return c.owner+':'+c.kind+':'+(c.ruined?1:0);}).join('|')+'#'+S.players.map(function(p){return p.color;}).join(',');
   if(sig!==V3.sig){
     V3.sig=sig;while(V3.bld.children.length){V3.bld.remove(V3.bld.children[0]);}V3.spin=[];
@@ -1657,6 +1657,7 @@ function v3Sync(){
     var tg=p3Target(i),P=V3.pw[i];
     if(!P){P={g:pawn3(p.color),cur:{x:tg.x,z:tg.z},from:{x:tg.x,z:tg.z},to:{x:tg.x,z:tg.z},t:1,hop:0};V3.pg.add(P.g);V3.pw[i]=P;P.g.position.set(tg.x,RTOP,tg.z);}
     else if(Math.abs(P.to.x-tg.x)>0.001||Math.abs(P.to.z-tg.z)>0.001){P.from={x:P.cur.x,z:P.cur.z};P.to=tg;P.t=0;}
+    P.g.scale.setScalar(tg.sc);
   });
   if(V3.lc!==S.cur||(S.phase==='moving'&&V3.lp!=='moving')){if(V3.follow){V3.off.x=V3.off.z=0;}}
   V3.lc=S.cur;V3.lp=S.phase;
