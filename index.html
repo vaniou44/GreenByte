@@ -3365,8 +3365,8 @@ function logoLiquid(fn,fromBrand){
       try{stepInner(now);}catch(e){done();}
     }
     function stepInner(now){
-      if(lastT){var dt=now-lastT;nf++;if(nf>2&&dt>26){slow++;}else if(dt<20){slow=Math.max(0,slow-1);}
-        if(slow>=3&&pr>0.55){pr=Math.max(0.55,pr*0.8);r.setPixelRatio(pr);r.setSize(W,H,false);cv.style.width=W+'px';cv.style.height=H+'px';slow=0;}}
+      if(lastT){var dt=now-lastT;nf++;if(nf>12&&dt>30&&dt<90){slow++;}else if(dt<24){slow=Math.max(0,slow-1);}
+        if(slow>=8&&pr>0.85){pr=Math.max(0.85,pr*0.9);r.setPixelRatio(pr);r.setSize(W,H,false);cv.style.width=W+'px';cv.style.height=H+'px';slow=0;}}
       lastT=now;
       var u=Math.min(1,(now-t0)/D),U=mat.uniforms;
       if(!fromBrand&&!sw){var zu=Math.pow(Math.min(1,u/c1),2.1),z=Math.exp(Math.log(16)*zu);lg.style.transform='scale('+z.toFixed(3)+')';lg.style.filter='blur('+Math.min(9,zu*14).toFixed(2)+'px)';}
@@ -3528,7 +3528,7 @@ function advanceTurn(){
 function endRound(){
   var ev=[],ps=S.players;
   addCo2(1);ev.push('CO₂ rises by 1, now '+S.co2+'.');
-  if(S.lost){ev.push('The gauge reached the red zone.');S.events=ev;S.phase='round';render();return;}
+  if(S.lost){ev.push('The gauge reached the red zone.');S.events=ev;S.phase='rest';render();say('The gauge reached the red zone');return;}
   ev.forEach(function(e){log(e);});
   S.events=ev;S.phase='round';render();say('End of round');
 }
