@@ -2135,6 +2135,23 @@ function render(){
   gxReact();
   dfxCheck();
   try{sfxPawnCheck();}catch(e){}
+  saveGame();
+}
+function saveGame(){
+  try{
+    if((screen==='game'||screen==='end')&&S&&!S.online&&NET.role==='off'){
+      if(S.phase==='moving'){return;}
+      localStorage.setItem('gb-save',JSON.stringify({v:1,screen:screen,F:F,S:S},function(k,v){return k==='b'&&v&&v.max!==undefined&&this===S?undefined:v;}));
+    }else if(screen==='home'||screen==='landing'||screen==='setup'||screen==='rules'){localStorage.removeItem('gb-save');}
+  }catch(e){}
+}
+function restoreGame(){
+  try{
+    var raw=localStorage.getItem('gb-save');if(!raw){return;}
+    var d=JSON.parse(raw);if(!d||d.v!==1||!d.S||!BOARDS[d.S.boardKey]||!GEO[d.S.boardKey]){localStorage.removeItem('gb-save');return;}
+    d.S.b=BOARDS[d.S.boardKey];
+    S=d.S;if(d.F){F=d.F;}F.online=false;screen=(d.screen==='end'&&S.res)?'end':'game';
+  }catch(e){S=null;screen='landing';try{localStorage.removeItem('gb-save');}catch(e2){}}
 }
 
 function landingHtml(){
@@ -4296,6 +4313,7 @@ document.querySelector('.brand').addEventListener('click',function(e){var t=e.ta
 document.getElementById('topbtns').addEventListener('click',function(e){
   var t=e.target.closest('[data-a]');if(t){act(t.dataset.a,t.dataset);}
 });
+restoreGame();
 render();
 document.documentElement.classList.remove('boot');
 })();
