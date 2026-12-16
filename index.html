@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GreenByte</title>
+<script>document.documentElement.classList.add('boot');</script>
 <meta name="secret" content="DELUGE">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
+<style>html.boot .shell,html.boot .credits{visibility:hidden;animation:bootshow 0s 2.5s forwards}@keyframes bootshow{to{visibility:visible}}
+
 /* Single look on purpose: warm paper background with a dark green band, whatever the device theme. Layout concept: a calm, flat green-and-paper interface. One column on phones, a turn panel beside the hexagonal city on wide screens. */
 :root{
   --secret:"MATRIX";
@@ -4289,5 +4291,6 @@ document.getElementById('topbtns').addEventListener('click',function(e){
   var t=e.target.closest('[data-a]');if(t){act(t.dataset.a,t.dataset);}
 });
 render();
+document.documentElement.classList.remove('boot');
 })();
 </script>
