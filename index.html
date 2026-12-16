@@ -203,6 +203,7 @@ svg.city{width:100%;height:auto;display:block;max-width:680px;margin:0 auto}
 /* disaster animations */
 #dfx{position:fixed;inset:0;z-index:9500;pointer-events:none;overflow:hidden;opacity:1;transition:opacity .6s}
 #dfx.out{opacity:0}
+#app.dlock{pointer-events:none;user-select:none}
 #dfx i{position:absolute;display:block}
 #dfx .main{position:absolute;inset:0;animation:dmainin .7s ease-out both}
 @keyframes dmainin{from{opacity:0}to{opacity:1}}
@@ -3262,7 +3263,12 @@ function dfxStop(){
   DFX.tm.forEach(clearTimeout);DFX.tm=[];
   var o=document.getElementById('dfx');if(o&&o.parentNode){o.parentNode.removeChild(o);}
   document.body.classList.remove('dshake');
+  app.inert=false;app.classList.remove('dlock');
 }
+function sfxCut(){
+  try{if(SFX.ctx&&SFX.master){var g=SFX.master.gain.value;SFX.master.disconnect();SFX.master=SFX.ctx.createGain();SFX.master.gain.value=g;SFX.master.connect(SFX.ctx.destination);}}catch(e){}
+}
+function dfxAbort(){dfxStop();sfxCut();}
 function sfxSiren(){
   if(!SFX.on){return;}
   var a=sfxCtx();if(!a){return;}
@@ -3283,6 +3289,7 @@ function dfxPlay(title){
   o.id='dfx';o.className='k-'+k;o.setAttribute('aria-hidden','true');
   o.innerHTML='<div class="pre"><div class="bar t"></div><div class="bar b"></div><div class="box"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5L61 56H3z" fill="#FFD23F" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round"/><path d="M32 23v18" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="48" r="3.2" fill="#1b1b1b"/></svg><b>Disaster alert</b><small>Brace yourselves</small></div></div>';
   document.body.appendChild(o);
+  app.inert=true;app.classList.add('dlock');
   try{sfxSiren();}catch(e){}
   DFX.tm.push(setTimeout(function(){
     var m=document.createElement('div');m.className='main';
@@ -4245,12 +4252,12 @@ function act(a,d,rs){
   if(S&&S.online&&a==='again'&&NET.role!=='host'){return;}
   if(a==='skip'){if(NET.role==='host'&&S&&S.online){stopMove();S.sel=null;if(S.phase==='round'){nextRound();}else if(S.phase==='event'){advanceTurn();}else{endTurn();}}return;}
   if(a==='home'||a==='landing'||a==='enter'||a==='mode'||a==='start'||a==='again'){stopMove();}
-  if(a==='landing'){logoLiquid(function(){screen='landing';render();},true);return;}
+  if(a==='landing'){dfxAbort();logoLiquid(function(){screen='landing';render();},true);return;}
   if(a==='enter'){logoLiquid(function(){var j=NET.joinLink;screen=j?'online':'home';NET.joinLink=false;render();if(!j){mascotStart();}},false);return;}
   if(a==='rules'){rulesTab=d.t==='full'?'full':'quick';splash(function(){screen='rules';render();window.scrollTo(0,0);});return;}
   if(a==='rtab'){rulesTab=d.t;render();window.scrollTo(0,0);return;}
   if(a==='rjump'){var el=document.getElementById(d.t);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}return;}
-  if(a==='home'){splash(function(){screen='home';render();});return;}
+  if(a==='home'){dfxAbort();splash(function(){screen='home';render();});return;}
   if(a==='mode'){F.online=false;if(d.m==='online'){NET.msg='';splash(function(){screen='online';render();});return;}F.mode=d.m;splash(function(){screen='setup';render();});return;}
   if(a==='start'){soundWarn(function(){splash(function(){newGame();screen='game';render();say('Game started');});});return;}
   if(a==='again'){splash(function(){newGame();screen='game';render();});return;}
