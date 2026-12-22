@@ -14,7 +14,7 @@
 /* Single look on purpose: warm paper background with a dark green band, whatever the device theme. Layout concept: a calm, flat green-and-paper interface. One column on phones, a turn panel beside the hexagonal city on wide screens. */
 :root{
   --secret:"MATRIX";
-  --bg:#F5EFE2; --surface:#FFFCF5; --surface2:#EDE5D2; --ink:#17301F; --muted:#485D4C; --line:#D9CFB8; --band:#C4E6A9; --band-ink:#17301F; --band-line:rgba(23,48,31,.5); --band-glass:rgba(23,48,31,.07); --pill:#17301F; --pill-ink:#FFFFFF; --logo-leaf:#006633; --edge:#17301F; --hexline:#17301F;
+  --bg:#E8DFC8; --surface:#F4EEDC; --surface2:#DCD1B4; --ink:#17301F; --muted:#485D4C; --line:#BCAF8B; --band:#C4E6A9; --band-ink:#17301F; --band-line:rgba(23,48,31,.5); --band-glass:rgba(23,48,31,.07); --pill:#17301F; --pill-ink:#FFFFFF; --logo-leaf:#006633; --edge:#17301F; --hexline:#17301F;
   --sh:0 1px 1px rgba(70,52,10,.10),0 10px 20px -12px rgba(70,52,10,.45); --sh-lift:0 2px 2px rgba(70,52,10,.12),0 16px 26px -12px rgba(70,52,10,.5);
   --btn:#1F6B3A; --btn-ink:#FFFFFF;
   --light:#B7E4A8; --mid:#4CAF6A; --dark:#1F6B3A; --bonus:#F2C14E; --malus:#F08A5D; --city:#CFE3EE; --blue:#2A7F9E;
@@ -810,7 +810,7 @@ th{background:var(--ink);color:var(--bg)} td.n,th.n{text-align:right;font-varian
 @media (prefers-reduced-motion:reduce){.land .di,.land .spin,.land .needle,.land .deco,.land .facts,.land .lnk{animation:none!important}}
 
 /* ===== Chunky "3D flat" look (Duolingo-style): thick edges, solid under-edge, press-down on click ===== */
-:root{--btn-d:#14502B;--edge-y:4px;--ln:#D9CFB8;--ln-d:#C9BEA2}
+:root{--btn-d:#14502B;--edge-y:4px;--ln:#B9AC87;--ln-d:#A3966F}
 :root[data-theme="dark"]{--btn-d:#6FA67A;--ln:#4A7359;--ln-d:#3A6048}
 body{font-weight:600}
 h1,h2,h3{font-weight:700;letter-spacing:-.005em}
@@ -829,11 +829,11 @@ h1,h2,h3{font-weight:700;letter-spacing:-.005em}
 .mode:hover,.rbtn:hover,.rtab:hover{border-color:var(--btn);box-shadow:0 var(--edge-y) 0 var(--btn);transform:translateY(-2px)}
 .mode:active,.rbtn:active,.rtab:active{transform:translateY(var(--edge-y));box-shadow:0 0 0 var(--ln)}
 .opt,.inf,.seg label{border:2px solid var(--ln);border-radius:16px;box-shadow:0 var(--edge-y) 0 var(--ln);font-weight:700;transition:transform .08s,box-shadow .08s,border-color .15s,background-color .15s}
-.opt:hover,.inf:hover,.seg label:hover{border-color:var(--blue);box-shadow:0 var(--edge-y) 0 var(--blue);background:var(--surface)}
+.opt:hover,.inf:hover,.seg label:hover{border-color:var(--btn);box-shadow:0 var(--edge-y) 0 var(--btn);background:var(--surface)}
 .opt:active,.inf:active,.seg label:active{transform:translateY(var(--edge-y));box-shadow:0 0 0 var(--ln)}
 .opt.right{border-color:var(--good);box-shadow:0 var(--edge-y) 0 var(--good);background:var(--surface2)}
 .opt.wrong{border-color:var(--red);box-shadow:0 var(--edge-y) 0 var(--red)}
-.inf.sel,.seg input:checked+label{border-color:var(--blue);box-shadow:0 var(--edge-y) 0 var(--blue);background:var(--surface2)}
+.inf.sel,.seg input:checked+label{border-color:var(--btn);box-shadow:0 var(--edge-y) 0 var(--btn);background:var(--surface2)}
 .card{border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.35)}
 .chip,.mode .tag{box-shadow:0 2px 0 rgba(0,0,0,.2);font-weight:800}
 .pbar{height:16px;border-radius:999px;border:2px solid var(--ln);background:var(--surface2)}
@@ -849,7 +849,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.005em}
 .sndb,.theme{box-shadow:0 3px 0 var(--band-line)}
 .sndb:active{transform:translateY(3px);box-shadow:none}
 input[type=text],input:not([type]),select{border:2px solid var(--ln)!important;border-radius:14px!important;background:var(--surface2)!important;box-shadow:inset 0 2px 0 rgba(0,0,0,.05);font-weight:700}
-input[type=text]:focus,input:not([type]):focus,select:focus{border-color:var(--blue)!important;background:var(--surface)!important}
+input[type=text]:focus,input:not([type]):focus,select:focus{border-color:var(--btn)!important;background:var(--surface)!important}
 
 /* Byte, chunky: solid under-edge + brighter */
 .gm .mbod,#mas .mbod,#fx .mbod{filter:drop-shadow(0 4px 0 #0B3A1B)}
@@ -863,15 +863,15 @@ input[type=text]:focus,input:not([type]):focus,select:focus{border-color:var(--b
 .btn.sec:active{box-shadow:0 0 0 var(--ln-d)}
 .band{border-bottom:5px solid rgba(23,48,31,.28);box-shadow:0 6px 0 rgba(23,48,31,.08)}
 body.landing .band{border-bottom:0;box-shadow:none}
-.panel,.pcard{background:linear-gradient(180deg,#FFFFFF 0,var(--surface) 38px);box-shadow:0 var(--edge-y) 0 var(--ln),inset 0 2px 0 rgba(255,255,255,.9)}
+.panel,.pcard{background:linear-gradient(180deg,#FAF6E9 0,var(--surface) 38px);box-shadow:0 var(--edge-y) 0 var(--ln),inset 0 2px 0 rgba(255,255,255,.9)}
 :root[data-theme="dark"] .panel,:root[data-theme="dark"] .pcard{background:var(--surface);box-shadow:0 var(--edge-y) 0 var(--ln)}
-.mode{background:linear-gradient(180deg,#FFFFFF 0,var(--surface) 44px);box-shadow:0 6px 0 var(--ln),inset 0 2px 0 rgba(255,255,255,.9)}
+.mode{background:linear-gradient(180deg,#FAF6E9 0,var(--surface) 44px);box-shadow:0 6px 0 var(--ln),inset 0 2px 0 rgba(255,255,255,.9)}
 .mode:hover{box-shadow:0 8px 0 var(--btn)}
 .mode:active{box-shadow:0 0 0 var(--ln)}
 .opt,.inf,.seg label{box-shadow:0 var(--edge-y) 0 var(--ln),inset 0 2px 0 rgba(255,255,255,.8)}
-.opt:hover,.inf:hover,.seg label:hover{box-shadow:0 var(--edge-y) 0 var(--blue),inset 0 2px 0 rgba(255,255,255,.8)}
+.opt:hover,.inf:hover,.seg label:hover{box-shadow:0 var(--edge-y) 0 var(--btn),inset 0 2px 0 rgba(255,255,255,.8)}
 .opt.right{box-shadow:0 var(--edge-y) 0 var(--good)}.opt.wrong{box-shadow:0 var(--edge-y) 0 var(--red)}
-.inf.sel,.seg input:checked+label{box-shadow:0 var(--edge-y) 0 var(--blue)}
+.inf.sel,.seg input:checked+label{box-shadow:0 var(--edge-y) 0 var(--btn)}
 .opt:active,.inf:active,.seg label:active{box-shadow:0 0 0 var(--ln)}
 .chip,.mode .tag{box-shadow:0 3px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.35)}
 .card{box-shadow:0 6px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.4)}
@@ -884,10 +884,10 @@ body.landing .band{border-bottom:0;box-shadow:none}
 :root[data-theme="dark"] .mode:hover{box-shadow:0 8px 0 var(--btn)}
 :root[data-theme="dark"] .mode:active{box-shadow:0 0 0 var(--ln)}
 :root[data-theme="dark"] .opt,:root[data-theme="dark"] .inf,:root[data-theme="dark"] .seg label{box-shadow:0 var(--edge-y) 0 var(--ln)}
-:root[data-theme="dark"] .opt:hover,:root[data-theme="dark"] .inf:hover,:root[data-theme="dark"] .seg label:hover{box-shadow:0 var(--edge-y) 0 var(--blue)}
+:root[data-theme="dark"] .opt:hover,:root[data-theme="dark"] .inf:hover,:root[data-theme="dark"] .seg label:hover{box-shadow:0 var(--edge-y) 0 var(--btn)}
 :root[data-theme="dark"] .opt.right{box-shadow:0 var(--edge-y) 0 var(--good)}
 :root[data-theme="dark"] .opt.wrong{box-shadow:0 var(--edge-y) 0 var(--red)}
-:root[data-theme="dark"] .inf.sel,:root[data-theme="dark"] .seg input:checked+label{box-shadow:0 var(--edge-y) 0 var(--blue)}
+:root[data-theme="dark"] .inf.sel,:root[data-theme="dark"] .seg input:checked+label{box-shadow:0 var(--edge-y) 0 var(--btn)}
 :root[data-theme="dark"] .opt:active,:root[data-theme="dark"] .inf:active,:root[data-theme="dark"] .seg label:active{box-shadow:0 0 0 var(--ln)}
 :root[data-theme="dark"] .btn.sec{background:var(--surface);box-shadow:0 var(--edge-y) 0 var(--ln-d)}
 :root[data-theme="dark"] .btn.sec:active{box-shadow:0 0 0 var(--ln-d)}
@@ -901,6 +901,19 @@ body.landing .band{border-bottom:0;box-shadow:none}
 .land .btn.go:hover::after,.land .btn.go:focus-visible::after{opacity:1;transform:scale(1)}
 .land .btn.go:active::after{transform:scale(.97)}
 #cheat input,#cheat input:focus{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-weight:400}
+
+/* Byte bubble: secondary answer greyed out (light theme) so the primary one stands out */
+:root:not([data-theme="dark"]) #mas .btn.sec{background:#DDDBD0;border-color:#C4C1B3;color:var(--ink);box-shadow:0 var(--edge-y) 0 #AEAB9C,inset 0 2px 0 rgba(255,255,255,.55)}
+:root:not([data-theme="dark"]) #mas .btn.sec:hover{background:#E6E4DA}
+:root:not([data-theme="dark"]) #mas .btn.sec:active{box-shadow:0 0 0 #AEAB9C}
+
+/* Footer aligned on the same column as the header band and the content */
+.credits{padding-left:0;padding-right:0}
+.credits-in{max-width:1040px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:1100px){.credits-in{max-width:1560px;padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+@media (min-width:1700px){.credits-in{max-width:1800px}}
+.band .langb{box-shadow:0 3px 0 var(--band-line);transition:transform .08s,box-shadow .08s}
+.band .langb:active{transform:translateY(3px);box-shadow:none}
 </style>
 
 <header class="band"><div class="bdeco" aria-hidden="true"><span class="bi b-leaf1"><svg viewBox="0 0 100 100"><path d="M14 86C10 46 36 14 88 12c2 46-22 76-62 78M14 86C34 62 52 44 74 28" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bi b-bulb"><svg viewBox="0 0 100 100"><path d="M50 10C32 10 22 24 22 38c0 12 6 18 12 26 3 4 4 8 4 12h24c0-4 1-8 4-12 6-8 12-14 12-26 0-14-10-28-28-28zM38 86h24M42 94h16" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bi b-turb"><svg viewBox="0 0 100 100"><path d="M50 46V96M38 96H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g class="spin"><path d="M50 42V6M50 42L81 60M50 42L19 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle cx="50" cy="42" r="5" fill="currentColor"/></svg></span><span class="bi b-hex"><svg viewBox="0 0 100 100"><g fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><polygon points="30,8 50,19 50,42 30,53 10,42 10,19"/><polygon points="70,30 90,41 90,64 70,75 50,64 50,41"/><polygon points="30,52 50,63 50,86 30,97 10,86 10,63" fill-opacity=".3"/></g></svg></span><span class="bi b-serv"><svg viewBox="0 0 100 100"><g fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="4"><rect x="16" y="12" width="68" height="22" rx="6"/><rect x="16" y="39" width="68" height="22" rx="6"/><rect x="16" y="66" width="68" height="22" rx="6"/></g><g fill="currentColor"><circle cx="30" cy="23" r="3.5"/><circle cx="30" cy="50" r="3.5"/><circle cx="30" cy="77" r="3.5"/></g><path d="M48 23H72M48 50H72M48 77H72" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="bi b-gauge"><svg viewBox="0 0 100 100"><path d="M10 74A40 40 0 0 1 90 74" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-opacity=".35"/><path d="M10 74A40 40 0 0 1 36 36" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><g class="needle"><path d="M50 74L72 42" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle cx="50" cy="74" r="7" fill="currentColor"/><text x="50" y="96" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="15" fill="currentColor">CO₂</text></svg></span><span class="bi b-leaf2"><svg viewBox="0 0 100 100"><path d="M86 86C90 46 64 14 12 12c-2 46 22 76 62 78M86 86C66 62 48 44 26 28" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="band-in">
@@ -1623,7 +1636,7 @@ function v3Build(){
   else{var t1=g.tiles[0];root.add(decal(symTex('START','#17301F',40),1.4,1.4,(t1.x-cx)/US,RTOP+0.006,(t1.y-cy)/US+0.28));}
   var cg=prism(hexShape(g.dr/US-0.02-0.05),CHT);
   g.cells.forEach(function(p,idx){
-    var m=new T.Mesh(cg,new T.MeshToonMaterial({color:new T.Color('#FFFCF5'),gradientMap:V3.grad}));
+    var m=new T.Mesh(cg,new T.MeshToonMaterial({color:new T.Color('#F4EEDC'),gradientMap:V3.grad}));
     m.position.set((p.x-cx)/US,SLAB,(p.y-cy)/US);m.userData.idx=idx;m.userData.y0=SLAB;m.add(outl(cg,1.1,1.08));root.add(m);V3.cellM[idx]=m;
   });
   V3.sig='';V3.pw.forEach(function(P){V3.pg.remove(P.g);});V3.pw=[];
@@ -1743,7 +1756,7 @@ function v3Sync(){
   if(sig!==V3.sig){
     V3.sig=sig;while(V3.bld.children.length){V3.bld.remove(V3.bld.children[0]);}V3.spin=[];
     S.cells.forEach(function(c,idx){
-      var m=V3.cellM[idx],p=g.cells[idx],col='#FFFCF5';
+      var m=V3.cellM[idx],p=g.cells[idx],col='#F4EEDC';
       while(m.children.length>1){m.remove(m.children[m.children.length-1]);}
       if(c.owner!==null){
         var pc=S.players[c.owner].color;
@@ -1838,7 +1851,7 @@ function v3Frame(now){
   V3.cellM.forEach(function(m,idx){
     var on=vi.indexOf(idx)>=0,hh=hs.indexOf(idx)>=0;
     if(hh){var s4=0.5+0.5*Math.sin(now/150);m.material.color.setRGB(1,0.2+0.65*s4,0.1);m.material.emissive.setRGB(0,0,0);m.position.y=SLAB+0.05+0.05*s4;m.userData.hitOn=true;}
-    else if(m.userData.hitOn){m.userData.hitOn=false;m.material.color.set(m.userData.col||'#FFFCF5');m.position.y=SLAB;}
+    else if(m.userData.hitOn){m.userData.hitOn=false;m.material.color.set(m.userData.col||'#F4EEDC');m.position.y=SLAB;}
     else if(on){var s2=0.5+0.5*Math.sin(now/260);m.position.y=SLAB+0.04+0.1*s2;m.material.emissive.setRGB(0.05+0.15*s2,0.35+0.35*s2,0.15+0.1*s2);}
     else if(m.position.y!==SLAB||m.material.emissive.r){m.position.y=SLAB;m.material.emissive.setRGB(0,0,0);}
   });
@@ -2938,12 +2951,12 @@ function masRed(svg){
   svg=svg.replace(/<ellipse cx="47" cy="66" rx="10" ry="13" fill="#fff"/,'<ellipse cx="47" cy="66" rx="10" ry="13" fill="#FFE4E0"').replace(/<ellipse cx="67" cy="64" rx="10" ry="13" fill="#fff"/,'<ellipse cx="67" cy="64" rx="10" ry="13" fill="#FFE4E0"');
   svg=svg.replace(/<circle cx="[0-9.]+" cy="[0-9.]+" r="(1\.9|0\.9)" fill="#fff"( opacity=".8")?\/>/g,'').replace(/r="5\.4" fill="#17301F"/g,'r="4.4" fill="#17301F"');
   var veins='<path d="M38.5 61L43.5 64M38.3 70L43.5 68.5M55.8 60.5L51.5 64M56.2 71L51.5 68.5M47 54.5L47 58.5" stroke="#D9534F" stroke-width="1" stroke-linecap="round" opacity=".75" fill="none"/><path d="M58.5 58L63.5 61M58.3 67L63.5 65.5M75.8 57.5L71.5 61M76.2 68L71.5 65.5M67 51.5L67 55.5" stroke="#D9534F" stroke-width="1" stroke-linecap="round" opacity=".75" fill="none"/>';
-  return svg.replace('<g class="mlidl">',veins+'<g class="mlidl">');
+  return svg.replace('<g clip-path="url(#eclL)"><g class="mlidl">',veins+'<g clip-path="url(#eclL)"><g class="mlidl">');
 }
 function masApply(){
 MAS_BODY_BEHIND=MAS_LEGS+(MASCOT_STYLE==='maple'?MAS_BODY_MAPLE:(MASCOT_STYLE==='cannabis'?MAS_BODY_CANNA:''));
 MAS_BODY_AFTER=MASCOT_STYLE==='classic'?MAS_BODY_CLASSIC:'';
-MAS_SVG=masRed('<svg viewBox="-24 0 168 148" aria-hidden="true" focusable="false"><ellipse cx="60" cy="144" rx="38" ry="4" fill="rgba(0,0,0,.25)"/><g class="mgx"><g class="mbod">'+MAS_BODY_BEHIND+'<g transform="translate(-9 0)"><g class="mar1"><path d="M94 88 L105 100" fill="none" stroke="#17301F" stroke-width="4" stroke-linecap="round"/><g class="mar2"><path d="M105 100 L103 114" fill="none" stroke="#17301F" stroke-width="4" stroke-linecap="round"/><circle class="mbody" cx="103" cy="114" r="4" stroke="#17301F" stroke-width="2.5"/></g></g></g><g transform="translate(9 0)"><g class="mal1"><path d="M21 86 L11 99" fill="none" stroke="#17301F" stroke-width="4" stroke-linecap="round"/><g class="mal2"><path d="M11 99 L13 113" fill="none" stroke="#17301F" stroke-width="4" stroke-linecap="round"/><circle class="mbody" cx="13" cy="113" r="4" stroke="#17301F" stroke-width="2.5"/></g></g></g>'+MAS_BODY_AFTER+'<g transform="translate(2 0)"><g class="mface"><path class="mbrl" d="M37 47C40 40 49 38 56 41C52 46 44 48 37 47z" fill="#17301F"/><path class="mbrr" d="M64 40C70 38 78 40 81 46C75 47 67 45 64 40z" fill="#17301F"/><g class="meyes"><ellipse cx="47" cy="66" rx="10" ry="13" fill="#fff" stroke="#17301F" stroke-width="2"/><ellipse cx="67" cy="64" rx="10" ry="13" fill="#fff" stroke="#17301F" stroke-width="2"/><g class="mlidl"><g class="mpup"><circle cx="48" cy="71" r="5.4" fill="#17301F"/><circle cx="50.2" cy="68.6" r="1.9" fill="#fff"/><circle cx="46.4" cy="73.4" r="0.9" fill="#fff" opacity=".8"/></g><path d="M37.2 67Q47 66 56.8 67" fill="none" stroke="#17301F" stroke-width="2" stroke-linecap="round"/></g><g class="mlidr"><g class="mpup"><circle cx="68" cy="69" r="5.4" fill="#17301F"/><circle cx="70.2" cy="66.6" r="1.9" fill="#fff"/><circle cx="66.4" cy="71.4" r="0.9" fill="#fff" opacity=".8"/></g><path d="M57.2 65Q67 64 76.8 65" fill="none" stroke="#17301F" stroke-width="2" stroke-linecap="round"/></g></g><path class="msmile" d="M50 88Q58 93 68 87" fill="none" stroke="#17301F" stroke-width="3.5" stroke-linecap="round"/><path class="mfrown" d="M50 93Q58 85 68 92" fill="none" stroke="#17301F" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="82" r="5" fill="#F08A5D" opacity=".6"/><circle cx="86" cy="76" r="5" fill="#F08A5D" opacity=".6"/></g></g></g><ellipse cx="46" cy="138" rx="9" ry="5" fill="#17301F"/><ellipse cx="74" cy="138" rx="9" ry="5" fill="#17301F"/></g><g class="mzzz" fill="#17301F" font-family="Arial,sans-serif" font-weight="700"><text class="z1" x="92" y="30" font-size="12">z</text><text class="z2" x="100" y="16" font-size="16">Z</text><text class="z3" x="110" y="0" font-size="20">Z</text></g></svg>');
+MAS_SVG=masRed('<svg viewBox="-24 0 168 148" aria-hidden="true" focusable="false"><ellipse cx="60" cy="144" rx="38" ry="4" fill="rgba(0,0,0,.25)"/><defs><clipPath id="eclL"><ellipse cx="47" cy="66" rx="10" ry="13"/></clipPath><clipPath id="eclR"><ellipse cx="67" cy="64" rx="10" ry="13"/></clipPath></defs><g class="mgx"><g class="mbod">'+MAS_BODY_BEHIND+'<g transform="translate(-9 0)"><g class="mar1"><path d="M94 88 L105 100" fill="none" stroke="#17301F" stroke-width="4" stroke-linecap="round"/><g class="mar2"><path d="M105 100 L103 114" fill="none" stroke="#17301F" stroke-width="4" stroke-linecap="round"/><circle class="mbody" cx="103" cy="114" r="4" stroke="#17301F" stroke-width="2.5"/></g></g></g><g transform="translate(9 0)"><g class="mal1"><path d="M21 86 L11 99" fill="none" stroke="#17301F" stroke-width="4" stroke-linecap="round"/><g class="mal2"><path d="M11 99 L13 113" fill="none" stroke="#17301F" stroke-width="4" stroke-linecap="round"/><circle class="mbody" cx="13" cy="113" r="4" stroke="#17301F" stroke-width="2.5"/></g></g></g>'+MAS_BODY_AFTER+'<g transform="translate(2 0)"><g class="mface"><path class="mbrl" d="M37 47C40 40 49 38 56 41C52 46 44 48 37 47z" fill="#17301F"/><path class="mbrr" d="M64 40C70 38 78 40 81 46C75 47 67 45 64 40z" fill="#17301F"/><g class="meyes"><ellipse cx="47" cy="66" rx="10" ry="13" fill="#fff" stroke="#17301F" stroke-width="2"/><ellipse cx="67" cy="64" rx="10" ry="13" fill="#fff" stroke="#17301F" stroke-width="2"/><g clip-path="url(#eclL)"><g class="mlidl"><path class="lidf" d="M30 67L37.2 67Q47 66 56.8 67L64 67L64 46L30 46Z" fill="#26974B"/><path d="M37.5 61.5Q47 52 56.5 61.5" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.8" stroke-linecap="round" transform="translate(1.2 1.6)"/><ellipse cx="43" cy="58.5" rx="3" ry="1.2" fill="#fff" fill-opacity=".14" transform="rotate(-22 43 58.5)"/><path d="M37.2 65.6Q47 64.6 56.8 65.6" fill="none" stroke="#0B3A1B" stroke-opacity=".2" stroke-width="2.2"/><g class="mpup"><circle cx="48" cy="71" r="5.4" fill="#17301F"/><circle cx="50.2" cy="68.6" r="1.9" fill="#fff"/><circle cx="46.4" cy="73.4" r="0.9" fill="#fff" opacity=".8"/></g><path d="M37.2 67Q47 66 56.8 67" fill="none" stroke="#17301F" stroke-width="2" stroke-linecap="round"/></g></g><g clip-path="url(#eclR)"><g class="mlidr"><path class="lidf" d="M50 65L57.2 65Q67 64 76.8 65L84 65L84 44L50 44Z" fill="#26974B"/><path d="M57.5 59.5Q67 50 76.5 59.5" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.8" stroke-linecap="round" transform="translate(1.2 1.6)"/><ellipse cx="63" cy="56.5" rx="3" ry="1.2" fill="#fff" fill-opacity=".14" transform="rotate(-22 63 56.5)"/><path d="M57.2 63.6Q67 62.6 76.8 63.6" fill="none" stroke="#0B3A1B" stroke-opacity=".2" stroke-width="2.2"/><g class="mpup"><circle cx="68" cy="69" r="5.4" fill="#17301F"/><circle cx="70.2" cy="66.6" r="1.9" fill="#fff"/><circle cx="66.4" cy="71.4" r="0.9" fill="#fff" opacity=".8"/></g><path d="M57.2 65Q67 64 76.8 65" fill="none" stroke="#17301F" stroke-width="2" stroke-linecap="round"/></g></g></g><path class="msmile" d="M50 88Q58 93 68 87" fill="none" stroke="#17301F" stroke-width="3.5" stroke-linecap="round"/><path class="mfrown" d="M50 93Q58 85 68 92" fill="none" stroke="#17301F" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="82" r="5" fill="#F08A5D" opacity=".6"/><circle cx="86" cy="76" r="5" fill="#F08A5D" opacity=".6"/></g></g></g><ellipse cx="46" cy="138" rx="9" ry="5" fill="#17301F"/><ellipse cx="74" cy="138" rx="9" ry="5" fill="#17301F"/></g><g class="mzzz" fill="#17301F" font-family="Arial,sans-serif" font-weight="700"><text class="z1" x="92" y="30" font-size="12">z</text><text class="z2" x="100" y="16" font-size="16">Z</text><text class="z3" x="110" y="0" font-size="20">Z</text></g></svg>');
 }
 masApply();
 (function(){var b=document.getElementById('skinbtn');if(b){b.setAttribute('aria-pressed',MASCOT_STYLE==='cannabis'?'true':'false');b.addEventListener('click',cheatOpen);}})();
